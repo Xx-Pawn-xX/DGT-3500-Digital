@@ -1,0 +1,404 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #101210;
+  --panel: #191c19;
+  --panel-hover: #222722;
+  --border: #2a302a;
+  --text: #e8ebe5;
+  --muted: #777e77;
+  --green: #b7f36b;
+  --green-dark: #91c94a;
+  --white-clock: #dce1d7;
+  --white-text: #151815;
+  --black-clock: #202420;
+  --black-text: #e8ebe5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  font-size: 27px;
+  color: var(--green);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-label,
+.custom-settings label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+select:focus,
+input:focus {
+  border-color: var(--green-dark);
+}
+
+.custom-settings {
+  display: none;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.custom-settings.visible {
+  display: flex;
+}
+
+.custom-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-settings input {
+  width: 100px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 8px;
+  outline: none;
+}
+
+.custom-settings button {
+  background: var(--green);
+  color: #141810;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clock-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clock {
+  width: 100%;
+  height: 245px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border 0.15s, transform 0.1s;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.clock:active {
+  transform: scale(0.995);
+}
+
+.black-clock {
+  background: var(--black-clock);
+  color: var(--black-text);
+}
+
+.white-clock {
+  background: var(--white-clock);
+  color: var(--white-text);
+}
+
+.player-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: 0.55;
+}
+
+.time {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(72px, 13vw, 118px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-hint {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  opacity: 0.45;
+}
+
+.clock.active {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.black-clock.active {
+  background: #252c24;
+}
+
+.white-clock.active {
+  background: #e6ebdf;
+}
+
+.clock.active .clock-hint {
+  opacity: 1;
+}
+
+.clock.active .player-name {
+  opacity: 0.8;
+}
+
+.black-clock.active .clock-hint {
+  color: var(--green);
+}
+
+.white-clock.active .clock-hint {
+  color: #568b25;
+}
+
+.middle-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 6px 0;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #626962;
+}
+
+.status-dot.running {
+  background: var(--green);
+  box-shadow: 0 0 8px #b7f36b55;
+}
+
+.time-control-label {
+  margin-left: 12px;
+  opacity: 0.55;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.control-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 15px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  flex: 1;
+  transition: background 0.15s;
+}
+
+.control-btn:hover {
+  background: var(--panel-hover);
+}
+
+.control-btn span:first-child {
+  font-size: 18px;
+}
+
+.bottom-note {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.separator {
+  opacity: 0.4;
+}
+
+.clock.flagged {
+  border-color: #e06b6b;
+  background: #351e1e;
+  color: #f0caca;
+}
+
+.clock.flagged .time {
+  color: #ff7777;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 16px;
+  }
+
+  .topbar {
+    margin-bottom: 16px;
+  }
+
+  .control-label {
+    display: none;
+  }
+
+  .clock {
+    height: 32vh;
+    min-height: 170px;
+    max-height: 260px;
+    border-radius: 14px;
+  }
+
+  .time {
+    font-size: clamp(64px, 17vw, 100px);
+  }
+
+  .middle-bar {
+    font-size: 9px;
+    gap: 7px;
+  }
+
+  .controls {
+    margin-top: 16px;
+  }
+
+  .control-btn {
+    padding: 14px 10px;
+  }
+
+  .bottom-note {
+    font-size: 8px;
+    gap: 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  body {
+    padding: 12px 24px;
+  }
+
+  .app {
+    max-width: 1000px;
+  }
+
+  .clock-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+
+  .black-clock {
+    transform: rotate(180deg);
+  }
+
+  .black-clock:active {
+    transform: rotate(180deg) scale(0.995);
+  }
+
+  .middle-bar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .black-clock,
+  .white-clock {
+    height: 40vh;
+    min-height: 140px;
+  }
+
+  .controls {
+    margin-top: 12px;
+  }
+
+  .bottom-note {
+    margin-top: 12px;
+  }
+}
